@@ -1,7 +1,8 @@
 -- SCHEMA
 CREATE TABLE funds (
 	fund_id SERIAL PRIMARY KEY,
-	fund_name VARCHAR(100) NOT NULL
+	fund_name VARCHAR(100) NOT NULL,
+	details VARCHAR(1000) NOT NULL
 );
 
 CREATE TABLE securities (
@@ -37,10 +38,10 @@ CREATE TABLE trades (
     trade_ext_id VARCHAR(100) NOT NULL,
 	fund_id INTEGER REFERENCES funds(fund_id),
 	fund_name VARCHAR REFERENCES funds(fund_name),
-	security_id VARCHAR(100) NOT NULL,
-	security_name VARCHAR(100) NOT NULL,
+	sec_id VARCHAR(100) NOT NULL,
+	sec_name VARCHAR(100) NOT NULL,
 	currency VARCHAR(3) NOT NULL,
-	qty REAL NOT NULL,
+	quantity REAL NOT NULL,
 	price REAL NOT NULL,
 	fee REAL,
 	accrual REAL
