@@ -20,18 +20,6 @@ CREATE TABLE IF NOT EXISTS bronze.pricing (
 	sec_price_date TEXT
 );
 
-CREATE TABLE IF NOT EXISTS bronze.holdings (
-	holding_date TEXT,
-	fund_id TEXT,
-	fund_name TEXT,
-	sec_id TEXT,
-	sec_name TEXT,
-	quantity TEXT,
-	sec_price TEXT,
-	currency TEXT,
-	accrual TEXT
-);
-
 CREATE TABLE IF NOT EXISTS bronze.trades (
     trade_id TEXT,
     trade_ext_id TEXT,
