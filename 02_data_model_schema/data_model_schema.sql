@@ -1,4 +1,4 @@
--- SCHEMA
+-- DATA MODEL SCHEMA
 CREATE TABLE funds (
 	fund_id SERIAL PRIMARY KEY,
 	fund_name VARCHAR(100) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE securities (
 	sec_type VARCHAR(100) NOT NULL,
 	currency VARCHAR(3) NOT NULL,
 	accrual_rate REAL
-)
+);
 
 CREATE TABLE pricing (
 	sec_id INTEGER REFERENCES securities(sec_id),
@@ -19,7 +19,7 @@ CREATE TABLE pricing (
 	currency VARCHAR REFERENCES securities(currency),
 	sec_price REAL NOT NULL,
 	sec_price_date DATE NOT NULL -- zastanowić się czy to jest ok
-)
+);
 
 CREATE TABLE holdings (
 	holding_date DATE NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE holdings (
 	sec_price REAL REFERENCES pricing(sec_price),
 	currency VARCHAR REFERENCES securities(currency),
 	accrual REAL
-)
+);
 
 CREATE TABLE trades (
     trade_id SERIAL PRIMARY KEY,
@@ -43,8 +43,7 @@ CREATE TABLE trades (
 	currency VARCHAR(3) NOT NULL,
 	quantity REAL NOT NULL,
 	price REAL NOT NULL,
-	fee REAL,
-	accrual REAL
+	accrual_rate REAL
 );
 
 CREATE TABLE expenses (
@@ -74,7 +73,7 @@ CREATE TABLE profit_and_loss (
 CREATE TABLE investors (
 	investor_id	SERIAL PRIMARY KEY,
     investor_name VARCHAR(100) NOT NULL,
-)
+);
 
 CREATE TABLE subs_reds (
 	investor_id	INTEGER REFERENCES investors(investor_id),
@@ -87,7 +86,7 @@ CREATE TABLE subs_reds (
 	subs_amount REAL,
 	reds_amount REAL,
 	currency VARCHAR(3) NOT NULL
-)
+);
 
 CREATE TABLE nav (
 	opening_date DATE NOT NULL,
@@ -114,4 +113,4 @@ CREATE TABLE nav (
 	mgmt_fee_allocation REAL NOT NULL,
 	total_nav REAL NOT NULL,
 	nav_allocation REAL NOT NULL
-)
+);
