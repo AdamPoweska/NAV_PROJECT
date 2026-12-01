@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS bronze.trades (
 	sec_id TEXT,
 	sec_name TEXT,
 	currency TEXT,
+	trade_date TEXT,
+	settle_date TEXT,
 	quantity TEXT,
 	price TEXT,
 	accrual_rate TEXT
@@ -38,6 +40,7 @@ CREATE TABLE IF NOT EXISTS bronze.expenses (
 	exp_cathegory TEXT,
 	fund_id TEXT,
 	fund_name TEXT,
+	exp_date TEXT,
 	amount TEXT,
 	currency TEXT
 );
