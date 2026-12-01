@@ -1,3 +1,5 @@
+-- BRONZE SCHEMA
+
 CREATE TABLE IF NOT EXISTS bronze.funds (
 	fund_id TEXT,
 	fund_name TEXT,
@@ -37,7 +39,7 @@ CREATE TABLE IF NOT EXISTS bronze.trades (
 
 CREATE TABLE IF NOT EXISTS bronze.expenses (
 	exp_id TEXT,
-	exp_cathegory TEXT,
+	exp_category TEXT,
 	fund_id TEXT,
 	fund_name TEXT,
 	exp_date TEXT,

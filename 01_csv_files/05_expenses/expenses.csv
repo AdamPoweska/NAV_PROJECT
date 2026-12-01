@@ -1,4 +1,4 @@
-﻿exp_id,exp_cathegory,fund_id,fund_name,exp_date,amount,currency
+﻿exp_id,exp_category,fund_id,fund_name,exp_date,amount,currency
 754,Infrastructure,fund_D,investment_fund_4,22.12.2026,3523.235038940571,EUR
 214,Infrastructure,fund_A,investment_fund_1,22.12.2026,9881.216528683351,USD
 125,Admin,fund_A,investment_fund_1,22.12.2026,1085.1607842497358,USD
